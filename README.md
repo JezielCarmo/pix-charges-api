@@ -8,6 +8,18 @@ O foco do projeto são os cuidados que um sistema de pagamentos precisa ter: nã
 
 > Projeto de estudo e portfólio. O pagamento é simulado por um endpoint, já que não há integração real com um PSP.
 
+## Demo online
+
+**Swagger: https://pix-charges-api.onrender.com/docs**
+
+Dá para testar direto pelo navegador, sem instalar nada:
+
+1. Em `POST /charges`, clique em **Try it out**, informe qualquer texto em `Idempotency-Key` e um valor em `amount` (ex.: `25.50`).
+2. Copie o `id` da resposta e abra `https://pix-charges-api.onrender.com/charges/{id}/qrcode` para ver o QR Code.
+3. Em `POST /charges/{id}/pay`, simule o pagamento; repetir a chamada devolve `409`.
+
+> Hospedada no plano gratuito do Render (API) com banco no Neon. A instância dorme após 15 minutos sem uso, então **o primeiro acesso pode levar de 1 a 3 minutos**; depois disso responde normalmente. A chave Pix é de exemplo: não pague o QR Code de verdade.
+
 ## Stack
 
 Java 17 · Spring Boot 3 · Spring Data JPA · PostgreSQL 16 · Flyway · ZXing · springdoc (Swagger) · JUnit 5 · Testcontainers · Docker Compose · GitHub Actions
