@@ -16,4 +16,4 @@ jobs:
           java-version: '17'
           cache: maven
       - name: Build e testes (unitários + integração com Testcontainers)
-        run: mvn -B verify
+        run: ./mvnw -B verify

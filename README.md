@@ -75,12 +75,12 @@ docker compose up --build
 
 A API sobe em `http://localhost:8080` e a documentação interativa (Swagger) em `http://localhost:8080/docs`.
 
-Para rodar fora do Docker, suba só o banco (`docker compose up db`) e execute `mvn spring-boot:run`.
+Para rodar fora do Docker, suba só o banco (`docker compose up db`) e execute `./mvnw spring-boot:run` (o Maven Wrapper baixa o Maven sozinho, não precisa instalar).
 
 ### Testes
 
 ```bash
-mvn verify
+./mvnw verify
 ```
 
 Os testes de integração sobem um PostgreSQL real com Testcontainers (precisa de Docker) e exercitam a API de ponta a ponta, incluindo o recebimento e a verificação do webhook.
