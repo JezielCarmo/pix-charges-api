@@ -12,6 +12,8 @@ O foco do projeto são os cuidados que um sistema de pagamentos precisa ter: nã
 
 **Swagger: https://pix-charges-api.onrender.com/docs**
 
+![Swagger da API de Cobranças Pix](docs/images/swagger.png)
+
 Dá para testar direto pelo navegador, sem instalar nada:
 
 1. Em `POST /charges`, clique em **Try it out**, informe qualquer texto em `Idempotency-Key` e um valor em `amount` (ex.: `25.50`).
