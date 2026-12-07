@@ -1,3 +1,7 @@
+server:
+  # Respeita os cabeçalhos X-Forwarded-* do proxy (Render, etc.), para o Swagger usar https.
+  forward-headers-strategy: framework
+
 spring:
   application:
     name: pix-charges-api
