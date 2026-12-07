@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: pix-charges-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/pix}
+    username: ${DATABASE_USER:pix}
+    password: ${DATABASE_PASSWORD:pix}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+pix:
+  # Chave e recebedor de DEMONSTRAÇÃO. Em produção viriam do cadastro do lojista.
+  key: ${PIX_KEY:123e4567-e12b-12d1-a456-426655440000}
+  merchant-name: ${PIX_MERCHANT_NAME:Loja Exemplo}
+  merchant-city: ${PIX_MERCHANT_CITY:Goiania}
+  default-expiration: PT30M
+  webhook:
+    url: ${WEBHOOK_URL:}
+    secret: ${WEBHOOK_SECRET:troque-este-segredo}
+  expiration-job:
+    enabled: true
+    interval: PT1M
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /docs
